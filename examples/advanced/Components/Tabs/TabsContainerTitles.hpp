@@ -22,7 +22,7 @@ namespace Components
     /// @brief Tabs/Pages with usage of MUI::Titles
     class TabsContainerTitles : public Root<MUI::Group>
     {
-#ifdef MUIC_Title
+#if defined(MUIC_Title) && !defined(__AROS__)
         MUI::Title mTabsTitle;
 #else
         MUI::Text mTitleNotSupportedText;

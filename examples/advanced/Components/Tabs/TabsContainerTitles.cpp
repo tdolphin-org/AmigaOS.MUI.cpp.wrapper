@@ -14,7 +14,7 @@
 namespace Components
 {
     TabsContainerTitles::TabsContainerTitles(const std::vector<std::pair<std::string, MUI::Area &>> &tabs)
-#ifdef MUIC_Title
+#if defined(MUIC_Title) && !defined(__AROS__)
       : mTabsTitle(MUI::TitleBuilder()
 #ifdef MUIA_Title_Closable
                        .tagClosable(true)
@@ -24,11 +24,11 @@ namespace Components
 #endif
                        .object())
 #else
-      : mTitleNotSupportedText(MUI::TextBuilder().tagContents("MUI::Title not supported (compiled) by this MUI version").object())
+      : mTitleNotSupportedText(MUI::TextBuilder().tagContents("MUI::Title not supported by this MUI version").object())
 #endif
       , mComponent(MUI::GroupBuilder()
                        .tagCycleChain()
-#ifdef MUIC_Title
+#if defined(MUIC_Title) && !defined(__AROS__)
                        .tagChild(mTabsTitle)
 #else
                        .tagChild(mTitleNotSupportedText)
@@ -40,7 +40,7 @@ namespace Components
 #endif
                        .object())
     {
-#ifdef MUIC_Title
+#if defined(MUIC_Title) && !defined(__AROS__)
         for (auto &tab : tabs)
             mTabsTitle.AddTail(MUI::TextBuilder().tagContents(tab.first).object());
 #endif

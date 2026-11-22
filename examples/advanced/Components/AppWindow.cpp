@@ -15,6 +15,15 @@
 
 namespace Components
 {
+    static std::string ScreenTitle = "Advanced Example of usage MUI C++ wrapper"
+    #if defined(__MORPHOS__)
+                              " (compiled for MorphOS/AROS)";
+    #elif defined(__AROS__)
+                              " (compiled for AROS)";
+    #else
+                              " (compiled for AmigaOS)";
+    #endif
+
     AppWindow::AppWindow()
       : mCloseButton(MUI::MakeObject::SimpleButton("_Quit Application"))
       , mContent()
@@ -27,7 +36,7 @@ namespace Components
                       .object())
       , mComponent(MUI::WindowBuilder()
                        .tagTitle("Window Title")
-                       .tagScreenTitle("Application Screen Title")
+                       .tagScreenTitle(ScreenTitle)
                        .tagID("MAIN")
                        .tagWidth(600)
                        .tagHeight(240)
