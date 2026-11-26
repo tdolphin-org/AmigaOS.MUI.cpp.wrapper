@@ -3,7 +3,7 @@
 //
 //  Components
 //
-//  (c) 2022-2024 TDolphin
+//  (c) 2022-2026 TDolphin
 //
 
 #pragma once
@@ -20,7 +20,7 @@ namespace Components
     /// @brief Tabs/Pages with usage of MUI::Register
     class TabsContainer : public Root<MUI::Register>
     {
-#ifdef MUIC_Title
+#if defined MUIC_Title && !defined(__AROS__)
         MUI::Title mTabsTitle;
         MUI::Group mComponent;
 #else

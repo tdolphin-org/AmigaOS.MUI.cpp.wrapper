@@ -13,7 +13,7 @@
 namespace Components
 {
     TabsContainer::TabsContainer(const std::vector<std::pair<std::string, MUI::Area &>> &tabs)
-#ifdef MUIC_Title
+#if defined(MUIC_Title) && !defined(__AROS__)
       : mTabsTitle(MUI::TitleBuilder().object())
       , mComponent(MUI::GroupBuilder()
                        .tagCycleChain()
@@ -42,7 +42,7 @@ namespace Components
                        .object())
 #endif
     {
-#ifdef MUIC_Title
+#if defined(MUIC_Title) && !defined(__AROS__)
         for (auto &tab : tabs)
             mTabsTitle.AddTail(MUI::TextBuilder().tagContents(tab.first).object());
         for (auto &tab : tabs)
