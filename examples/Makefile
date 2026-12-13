@@ -54,7 +54,9 @@ cross_aros_x86_64: TARGET="Cross AROS x86_64"
 cross_aros_x86_64: SUB_BUILD_PATH=aros/x86_64
 cross_aros_x86_64: CPPC=x86_64-aros-g++
 cross_aros_x86_64: AR=x86_64-aros-ar
+# AROS examples are relocatable ELF files; preserve symbol/relocation sections.
 cross_aros_x86_64: STRIP=x86_64-aros-strip
+cross_aros_x86_64: STRIP_FLAGS=--strip-debug
 cross_aros_x86_64: OBJDUMP=x86_64-aros-objdump
 cross_aros_x86_64: MORE_CPP_FLAGS="-std=gnu++17 --sysroot=$(AROS_SYSROOT)"
 cross_aros_x86_64: MORE_LFLAGS="-lMUIcpp -lstdc++ -lmui --sysroot=$(AROS_SYSROOT)"
@@ -65,12 +67,12 @@ build:
 	$(MAKE) -f makefile.generic.gcc.mk APP_EXAMPLE=basic.example.bin PROJECT=basic MODULES= \
 	AOSCPP_PATH=../../AmigaOS.cpp.wrapper \
 	SUB_BUILD_PATH=$(SUB_BUILD_PATH) \
-	CPPC=$(CPPC) AR=$(AR) STRIP=$(STRIP) OBJDUMP=$(OBJDUMP) \
+	CPPC=$(CPPC) AR=$(AR) STRIP=$(STRIP) STRIP_FLAGS=$(STRIP_FLAGS) OBJDUMP=$(OBJDUMP) \
 	MORE_CPP_FLAGS=$(MORE_CPP_FLAGS) MORE_LFLAGS=$(MORE_LFLAGS) all
 	$(MAKE) -f makefile.generic.gcc.mk APP_EXAMPLE=advanced.example.bin PROJECT=advanced MODULES=Components,Components/Core,Components/Tabs,Components/MCC,Components/Menus \
 	AOSCPP_PATH=../../AmigaOS.cpp.wrapper \
 	SUB_BUILD_PATH=$(SUB_BUILD_PATH) \
-	CPPC=$(CPPC) AR=$(AR) STRIP=$(STRIP) OBJDUMP=$(OBJDUMP) \
+	CPPC=$(CPPC) AR=$(AR) STRIP=$(STRIP) STRIP_FLAGS=$(STRIP_FLAGS) OBJDUMP=$(OBJDUMP) \
 	MORE_CPP_FLAGS=$(MORE_CPP_FLAGS) MORE_LFLAGS=$(MORE_LFLAGS) all
 	mkdir -p out/$(SUB_BUILD_PATH)
 	cp advanced/img/* out/$(SUB_BUILD_PATH)

@@ -39,7 +39,7 @@ $(BINPATH)/$(APP_EXAMPLE): $(OBJS)
 	@echo "## Linking example ..."
 	$(CPPC) $^ $(LFLAGS) -o $@_nonstripped
 	@echo "## Stripping ..."
-	$(STRIP) --remove-section=.comment $@_nonstripped -o $@
+	$(STRIP) $(STRIP_FLAGS) --remove-section=.comment $@_nonstripped -o $@
 	$(OBJDUMP) --syms --reloc --disassemble-all $@_nonstripped > $@_disassembled
 	@echo "## Finished."
 
