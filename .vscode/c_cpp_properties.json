@@ -52,6 +52,7 @@
                 "${workspaceFolder}/wrappers/src/**",
                 "${workspaceFolder}/examples/advanced/**",
                 "${workspaceFolder}/components/src/**",
+                "/opt/aros/gen/include/",
                 "/opt/aros/Development/include/"
             ],
             "defines": [
