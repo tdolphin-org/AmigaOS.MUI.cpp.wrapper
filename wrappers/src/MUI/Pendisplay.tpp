@@ -19,9 +19,11 @@ namespace MUI
     template <typename T, typename U> inline T &PendisplayBuilderTemplate<T, U>::tagRGBcolor(const RGBColor &rgbColor)
     {
 #if defined(AOS_MUI_VERSION_3_8) || defined(AOS_MUI_VERSION_5)
-        MUI_RGBcolor rgb { rgbColor.red32bit(), rgbColor.green32bit(), rgbColor.blue32bit() };
+        MUI_RGBcolor rgb { static_cast<ULONG>(rgbColor.red32bit()), static_cast<ULONG>(rgbColor.green32bit()),
+                           static_cast<ULONG>(rgbColor.blue32bit()) };
 #else
-        MUI_RGBColor rgb { rgbColor.red32bit(), rgbColor.green32bit(), rgbColor.blue32bit() };
+        MUI_RGBColor rgb { static_cast<ULONG>(rgbColor.red32bit()), static_cast<ULONG>(rgbColor.green32bit()),
+                           static_cast<ULONG>(rgbColor.blue32bit()) };
 #endif
         this->PushTag(MUIA_Pendisplay_RGBcolor, &rgb);
         return (T &)*this;
