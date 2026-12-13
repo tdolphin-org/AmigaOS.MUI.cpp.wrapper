@@ -3,7 +3,7 @@
 //
 //  Advanced Example
 //
-//  (c) 2022-2025 TDolphin
+//  (c) 2022-2026 TDolphin
 //
 
 #pragma once
@@ -18,6 +18,7 @@ namespace Components
     class ListAndImageTab : public Root<MUI::Group>
     {
         MUI::Image mExampleImage;
+        MUI::Text mListActionText;
         HardwareList mHardwareList;
 
         MUI::Group mComponent;

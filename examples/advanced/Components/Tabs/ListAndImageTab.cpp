@@ -3,7 +3,7 @@
 //
 //  Advanced Example
 //
-//  (c) 2022-2024 TDolphin
+//  (c) 2022-2026 TDolphin
 //
 
 #include "ListAndImageTab.hpp"
@@ -21,9 +21,15 @@ namespace Components
                           .tagFreeHoriz(true)
                           .tagFreeVert(true)
                           .object())
+      , mListActionText(MUI::TextBuilder()
+                            .tagShortHelp("Select item in list to see action")
+                            .tagFrame(MUI::Frame::String)
+                            .tagContents("current action")
+                            .object())
+      , mHardwareList(mListActionText)
       , mComponent(MUI::GroupBuilder()
                        .horizontal()
-                       .tagChild(mHardwareList)
+                       .tagChild(MUI::GroupBuilder().vertical().tagChild(mListActionText).tagChild(mHardwareList).object())
                        .tagChild(MUI::GroupBuilder()
                                      .vertical()
                                      .tagChild(MUI::MakeObject::HVSpace())
