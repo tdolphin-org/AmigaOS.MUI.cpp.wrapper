@@ -25,7 +25,7 @@ unsigned long methodActionCycleActive(struct IClass *cl, Object *obj, Msg msg)
 {
     Components::MCC::CustomObjectData *pData = reinterpret_cast<Components::MCC::CustomObjectData *> INST_DATA(cl, obj);
     if (pData->pDispatcher != nullptr)
-        return reinterpret_cast<Components::MCC::ActionCycleDispatcher *>(pData->pDispatcher)->OnCycle();
+        return pData->pDispatcher->OnCycle();
 
     return 0;
 }
@@ -63,7 +63,7 @@ namespace Components::MCC
 #ifdef TRACE_CUSTOM_COMPONENTS
         std::cerr << __PRETTY_FUNCTION__ << "\n";
 #endif
-        PushTag(MUIA_ActionDispatcher, (void *)&dispatcher);
+        PushTag(MUIA_ActionDispatcher, static_cast<void *>(static_cast<ActionDispatcherRoot *>(&dispatcher)));
 
         auto object = MUI::CycleBuilderTemplate<ActionCycleBuilder, ActionRoot<MUI::Cycle>>::object(sizeof(CustomObjectData),
                                                                                                     ENTRY(ActionCycleDispatcherFunc));

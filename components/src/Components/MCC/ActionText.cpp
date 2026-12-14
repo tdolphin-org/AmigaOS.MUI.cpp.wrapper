@@ -46,7 +46,7 @@ namespace Components::MCC
 #ifdef TRACE_CUSTOM_COMPONENTS
         std::cerr << __PRETTY_FUNCTION__ << "\n";
 #endif
-        PushTag(MUIA_ActionDispatcher, (void *)&dispatcher);
+        PushTag(MUIA_ActionDispatcher, static_cast<void *>(static_cast<ActionDispatcherRoot *>(&dispatcher)));
 
         auto object = MUI::TextBuilderTemplate<ActionTextBuilder, ActionRoot<MUI::Text>>::object(sizeof(CustomObjectData),
                                                                                                  ENTRY(ActionTextDispatcherFunc));

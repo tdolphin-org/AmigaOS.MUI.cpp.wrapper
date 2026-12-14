@@ -84,6 +84,11 @@ namespace Components::MCC
         {
             return 0;
         }
+
+        virtual unsigned long OnCycle()
+        {
+            return 0;
+        }
     };
 
     struct CustomObjectData

@@ -8,11 +8,6 @@
 
 #include "ActionRoot.hpp"
 
-#include "Dispatcher/OnActiveEntryDispatcher.hpp"
-#include "Dispatcher/OnClickDispatcher.hpp"
-#include "Dispatcher/OnDoubleClickEntryDispatcher.hpp"
-#include "Dispatcher/OnTimerDispatcher.hpp"
-
 #ifdef TRACE_CUSTOM_COMPONENTS
 #include "amiga_std_light/iostream.hpp"
 #endif
@@ -145,7 +140,7 @@ namespace Components::MCC
     {
         Components::MCC::CustomObjectData *pData = reinterpret_cast<Components::MCC::CustomObjectData *> INST_DATA(cl, obj);
         if (pData->pDispatcher)
-            return reinterpret_cast<Components::MCC::OnClickDispatcher *>(pData->pDispatcher)->OnClick();
+            return pData->pDispatcher->OnClick();
 
         return FALSE;
     }
@@ -154,7 +149,7 @@ namespace Components::MCC
     {
         Components::MCC::CustomObjectData *pData = reinterpret_cast<Components::MCC::CustomObjectData *> INST_DATA(cl, obj);
         if (pData->pDispatcher)
-            return reinterpret_cast<Components::MCC::OnActiveEntryDispatcher *>(pData->pDispatcher)->OnActiveEntry();
+            return pData->pDispatcher->OnActiveEntry();
 
         return FALSE;
     }
@@ -163,7 +158,7 @@ namespace Components::MCC
     {
         Components::MCC::CustomObjectData *pData = reinterpret_cast<Components::MCC::CustomObjectData *> INST_DATA(cl, obj);
         if (pData->pDispatcher)
-            return reinterpret_cast<Components::MCC::OnTimerDispatcher *>(pData->pDispatcher)->OnTimer();
+            return pData->pDispatcher->OnTimer();
 
         return FALSE;
     }
@@ -172,7 +167,7 @@ namespace Components::MCC
     {
         Components::MCC::CustomObjectData *pData = reinterpret_cast<Components::MCC::CustomObjectData *> INST_DATA(cl, obj);
         if (pData->pDispatcher != nullptr)
-            reinterpret_cast<Components::MCC::OnDoubleClickEntryDispatcher *>(pData->pDispatcher)->OnDoubleClickEntry();
+            pData->pDispatcher->OnDoubleClickEntry();
 
         return FALSE;
     }
