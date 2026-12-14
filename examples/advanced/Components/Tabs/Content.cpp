@@ -3,12 +3,11 @@
 //
 //  Advanced Example
 //
-//  (c) 2022-2025 TDolphin
+//  (c) 2022-2026 TDolphin
 //
 
 #include "Content.hpp"
 
-#include "Components/MCC/BoardsList.hpp"
 #include "MUI/Balance.hpp"
 #include "MUI/Core/MakeObject.hpp"
 #include "MUI/Text.hpp"
