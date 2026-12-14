@@ -27,6 +27,29 @@ DISPATCHER(ActionListDispatcherFunc)
     // It causes that MUI interface hangs during "drag&drop"!
     // std::cerr << __PRETTY_FUNCTION__ << " MethodID: 0x" << msg->MethodID << "\n";
 
+    auto *objectData = reinterpret_cast<Components::MCC::CustomObjectData *>(INST_DATA(cl, obj));
+    if (objectData->pDispatcher)
+    {
+        auto *dispatcher = static_cast<Components::MCC::ActionListDispatcher *>(objectData->pDispatcher);
+        Components::MCC::DispatchMethodResult listMethodResult;
+
+        switch (msg->MethodID)
+        {
+            case MUIM_List_Construct:
+                listMethodResult = dispatcher->OnConstructEntry(reinterpret_cast<struct MUIP_List_Construct *>(msg));
+                break;
+            case MUIM_List_Destruct:
+                listMethodResult = dispatcher->OnDestructEntry(reinterpret_cast<struct MUIP_List_Destruct *>(msg));
+                break;
+            case MUIM_List_Display:
+                listMethodResult = dispatcher->OnDisplayEntry(reinterpret_cast<struct MUIP_List_Display *>(msg));
+                break;
+        }
+
+        if (listMethodResult.dispatchResult)
+            return listMethodResult.methodResult;
+    }
+
     auto dispatchMethodResult = Components::MCC::dispatchMethod(msg->MethodID, cl, obj, msg);
     if (dispatchMethodResult.dispatchResult)
         return dispatchMethodResult.methodResult;

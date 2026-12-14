@@ -23,6 +23,24 @@ namespace Components::MCC
         /// @brief called when entry double clicked in list
         virtual unsigned long OnDoubleClickEntry() = 0;
 #endif
+
+        /// @brief Override list entry construction; an unhandled result delegates to MUI.
+        virtual DispatchMethodResult OnConstructEntry(struct MUIP_List_Construct *)
+        {
+            return {};
+        }
+
+        /// @brief Override list entry destruction; an unhandled result delegates to MUI.
+        virtual DispatchMethodResult OnDestructEntry(struct MUIP_List_Destruct *)
+        {
+            return {};
+        }
+
+        /// @brief Override list entry display; an unhandled result delegates to MUI.
+        virtual DispatchMethodResult OnDisplayEntry(struct MUIP_List_Display *)
+        {
+            return {};
+        }
     };
 
     class ActionListBuilder : public MUI::ListBuilderTemplate<ActionListBuilder, ActionRoot<MUI::List>>
