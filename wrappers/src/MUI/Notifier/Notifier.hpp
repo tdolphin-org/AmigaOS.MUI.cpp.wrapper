@@ -1,7 +1,7 @@
 //
 //  AmigaOS MUI C++ wrapper
 //
-//  (c) 2022-2024 TDolphin
+//  (c) 2022-2026 TDolphin
 //
 
 #pragma once
@@ -12,6 +12,7 @@
 #include "Source/GadgetNotifier.hpp"
 #include "Source/GroupNotifier.hpp"
 #include "Source/ListNotifier.hpp"
+#include "Source/ListviewNotifier.hpp"
 #include "Source/MenuitemNotifier.hpp"
 #include "Source/NotifyNotifier.hpp"
 #include "Source/PendisplayNotifier.hpp"
@@ -31,6 +32,7 @@ namespace MUI
         static GadgetNotifier<> from(const Gadget &gadget);
         static GroupNotifier<> from(const Group &group);
         static ListNotifier<> from(const List &list);
+        static ListviewNotifier<> from(const Listview &listview);
         static MenuitemNotifier<> from(const Menuitem &menuitem);
         static NotifyNotifier<> from(const Notify &notify);
         static PendisplayNotifier<> from(const Pendisplay &pendisplay);

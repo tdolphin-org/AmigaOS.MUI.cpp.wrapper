@@ -1,7 +1,7 @@
 //
 //  AmigaOS MUI C++ wrapper
 //
-//  (c) 2022-2024 TDolphin
+//  (c) 2022-2026 TDolphin
 //
 
 #include "Notifier.hpp"
@@ -36,6 +36,11 @@ namespace MUI
     ListNotifier<> Notifier::from(const List &list)
     {
         return ListNotifier<>(list);
+    }
+
+    ListviewNotifier<> Notifier::from(const Listview &listview)
+    {
+        return ListviewNotifier<>(listview);
     }
 
     MenuitemNotifier<> Notifier::from(const Menuitem &menuitem)
