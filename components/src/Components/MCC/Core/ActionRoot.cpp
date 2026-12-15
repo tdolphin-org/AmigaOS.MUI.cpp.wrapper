@@ -167,7 +167,7 @@ namespace Components::MCC
     {
         Components::MCC::CustomObjectData *pData = reinterpret_cast<Components::MCC::CustomObjectData *> INST_DATA(cl, obj);
         if (pData->pDispatcher != nullptr)
-            pData->pDispatcher->OnDoubleClickEntry();
+            return pData->pDispatcher->OnDoubleClickEntry();
 
         return FALSE;
     }

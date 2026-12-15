@@ -19,9 +19,9 @@ namespace Components::MCC
         /// @brief called when entry activated in list
         virtual unsigned long OnActiveEntry() = 0;
 
-#ifdef MUIA_List_DoubleClick        
+#ifdef MUIA_List_DoubleClick
         /// @brief called when entry double clicked in list
-        virtual unsigned long OnDoubleClickEntry() = 0;
+        virtual unsigned long OnDoubleClickEntry() override = 0;
 #endif
 
         /// @brief Override list entry construction; an unhandled result delegates to MUI.
