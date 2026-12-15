@@ -9,6 +9,7 @@
 #include "BoardsList.hpp"
 
 #include "Components/DataTypes/BoardRef.hpp"
+#include "MUI/Notifier/Notifier.hpp"
 
 #include <proto/exec.h>
 
@@ -22,8 +23,15 @@ namespace Components
                   .tagMaxColumns(2)
 #endif
                   .object(*this))
-      , mComponent(MUI::ListviewBuilder().tagList(mList).object())
+      , mComponent(MUI::ListviewBuilder().tagDoubleClick(true).tagList(mList).object())
     {
+#ifndef MUIA_List_DoubleClick
+        MUI::Notifier::from(mComponent)
+            .onDoubleClick(true)
+            .notifyObject(mList)
+            .method(MUIM_ActionOnDoubleClickEntry);
+#endif
+
         auto item1 = BoardRef { MUIX_B "[0x0a0a] " MUIX_N "Sega", MUIX_B "[0x0a0a] " MUIX_N "Saturn" };
         auto item2 = BoardRef { MUIX_B "[0x0a0a] " MUIX_N "Sony", MUIX_B "[0x0a0a] " MUIX_N "PlayStation" };
         auto item3 = BoardRef { MUIX_B "[0x0a0a] " MUIX_N "Nintendo", MUIX_B "[0x0a0a] " MUIX_N "Switch" };
@@ -42,12 +50,10 @@ namespace Components
         return 0;
     }
 
-#ifdef MUIA_List_DoubleClick
     unsigned long BoardsList::OnDoubleClickEntry()
     {
         return 0;
     }
-#endif
 
     MCC::DispatchMethodResult BoardsList::OnConstructEntry(struct MUIP_List_Construct *msg)
     {

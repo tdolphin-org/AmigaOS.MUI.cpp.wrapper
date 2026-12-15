@@ -20,7 +20,7 @@ namespace Components
                        .tagCopyright("(c) 2022-2026 TDolphin")
                        .tagDescription("Advanced Example of usage MUI C++ wrapper")
                        .tagTitle("Advanced Example")
-                       .tagVersion("$VER: 1.1")
+                       .tagVersion("$VER: 1.2")
                        .tagWindow(mAppWindow)
                        .object())
     {

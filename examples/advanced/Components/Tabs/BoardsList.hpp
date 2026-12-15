@@ -25,9 +25,7 @@ namespace Components
         BoardsList();
 
         unsigned long OnActiveEntry() override;
-#ifdef MUIA_List_DoubleClick
         unsigned long OnDoubleClickEntry() override;
-#endif
 
         MCC::DispatchMethodResult OnConstructEntry(struct MUIP_List_Construct *msg) override;
         MCC::DispatchMethodResult OnDestructEntry(struct MUIP_List_Destruct *msg) override;
