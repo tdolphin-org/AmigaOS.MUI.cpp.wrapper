@@ -35,12 +35,13 @@ ___
 - AROS cross-compiler + hosted AROS built from the sources via `scripts/rebuild.sh` - see [AROS Getting Started](https://elwis.github.io/aros-getting-started/docs/01-build-environment.html)
 - System dependencies: `sudo apt install gcc g++ make git flex bison gawk python3 python3-mako libx11-dev libpng-dev genisoimage cmake curl nasm autoconf automake libxext-dev liblzo2-dev libxxf86vm-dev libsdl1.2-dev byacc yasm xorriso mtools`
 - AROS uses **Zune**, a MUI 3.x-compatible toolkit; the Zune headers are part of the AROS SDK (platform detection in code via `__AROS__`)
-- To make the AROS cross environment machine-independent (AROS has no fixed install location and `x86_64-aros-g++` needs an explicit `--sysroot`), use the helper script from AmigaOS.cpp.wrapper to map your existing AROS build onto the conventional `/opt/aros` layout:
+- To install an AROS cross environment, use the helper script from AmigaOS.cpp.wrapper. Install each architecture from its corresponding AROS build tree; x86 and x86_64 use separate `/opt/aros` and `/opt/aros64` locations:
   ```
-  sudo /bin/sh ../AmigaOS.cpp.wrapper/tools/install-aros-cross.sh /path/to/your/arosbuilds
-  echo 'export PATH=/opt/aros/bin:$PATH' >> ~/.bashrc && source ~/.bashrc
+  sudo /bin/sh ../AmigaOS.cpp.wrapper/tools/install-aros-cross.sh --arch x86 /path/to/aros-i386-builds
+  sudo /bin/sh ../AmigaOS.cpp.wrapper/tools/install-aros-cross.sh --arch x86_64 /path/to/aros-x86_64-builds
+  echo 'export PATH=/opt/aros/bin:/opt/aros64/bin:$PATH' >> ~/.bashrc && source ~/.bashrc
   ```
-  Run it **once** (not before every `make`); `AROS_SYSROOT` in AmigaOS.cpp.wrapper's `wrappers/Makefile` defaults to `/opt/aros/Development`.
+  Run the installer once per architecture (not before every `make`). The Makefiles default to `/opt/aros/Development` for x86 and `/opt/aros64/Development` for x86_64. Override them with `AROS_SYSROOT` and `AROS_64_SYSROOT`, respectively.
 ___
 ## Build
 
@@ -69,19 +70,32 @@ $ make clean ; make mos_ppc
 $ make cross_mos_ppc
 ```
 
-*MorphOS PowerPC rebuild, parallel on 4 threads/cores (Linux cross compilation)*
+*MorphOS PowerPC rebuild, parallel on all threads/cores (Linux cross compilation)*
 ```
-$ make clean ; make cross_mos_ppc -j 4
+$ make clean ; make cross_mos_ppc -j
 ```
 
 ### build structure in *wrappers* folder
 ```
 obj -> morphos  -> ppc  -> *.o
     -> amigaos  -> m68k -> *.o
+    -> aros     -> x86    -> *.o
+                 -> x86_64 -> *.o
 
 lib -> morphos  -> ppc  -> libMUIcpp.a
     -> amigaos  -> m68k -> libMUIcpp.a
+    -> aros     -> x86    -> libMUIcpp.a
+                 -> x86_64 -> libMUIcpp.a
 ```
+
+### AROS x86 / x86_64 (Linux cross compilation)
+
+```
+make cross_aros_x86
+make cross_aros_x86_64
+```
+
+For non-default sysroot locations, pass `AROS_SYSROOT=/path/to/Development` for x86 or `AROS_64_SYSROOT=/path/to/Development` for x86_64.
 ___
 ## Examples
 
