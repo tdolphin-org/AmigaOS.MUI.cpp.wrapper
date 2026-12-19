@@ -75,6 +75,9 @@ namespace Components
     MCC::DispatchMethodResult BoardsList::OnDisplayEntry(struct MUIP_List_Display *msg)
     {
         static BoardRef displayBoardRef;
+        static char vendorHeader[] = MUIX_C "[ID] Vendor";
+        static char deviceHeader[] = MUIX_C "[ID] Device";
+
         auto array = msg->array;
         if (msg->entry)
         {
@@ -84,8 +87,8 @@ namespace Components
         }
         else
         {
-            *array++ = MUIX_C "[ID] Vendor";
-            *array = MUIX_C "[ID] Device";
+            *array++ = vendorHeader;
+            *array = deviceHeader;
         }
 
         return { 0, true };

@@ -10,6 +10,8 @@
 
 #ifdef MUIC_Panel
 
+#undef Panel
+
 namespace MUI
 {
     class Application;
