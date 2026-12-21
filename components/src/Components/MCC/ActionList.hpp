@@ -24,23 +24,29 @@ namespace Components::MCC
         virtual unsigned long OnDoubleClickEntry() override = 0;
 #endif
 
+#ifdef MUIM_List_Construct
         /// @brief Override list entry construction; an unhandled result delegates to MUI.
         virtual DispatchMethodResult OnConstructEntry(struct MUIP_List_Construct *)
         {
             return {};
         }
+#endif
 
+#ifdef MUIM_List_Destruct
         /// @brief Override list entry destruction; an unhandled result delegates to MUI.
         virtual DispatchMethodResult OnDestructEntry(struct MUIP_List_Destruct *)
         {
             return {};
         }
+#endif
 
+#ifdef MUIM_List_Display
         /// @brief Override list entry display; an unhandled result delegates to MUI.
         virtual DispatchMethodResult OnDisplayEntry(struct MUIP_List_Display *)
         {
             return {};
         }
+#endif
     };
 
     class ActionListBuilder : public MUI::ListBuilderTemplate<ActionListBuilder, ActionRoot<MUI::List>>

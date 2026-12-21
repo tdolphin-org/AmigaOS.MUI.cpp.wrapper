@@ -35,15 +35,21 @@ DISPATCHER(ActionListDispatcherFunc)
 
         switch (msg->MethodID)
         {
+#ifdef MUIM_List_Construct
             case MUIM_List_Construct:
                 listMethodResult = dispatcher->OnConstructEntry(reinterpret_cast<struct MUIP_List_Construct *>(msg));
                 break;
+#endif
+#ifdef MUIM_List_Destruct
             case MUIM_List_Destruct:
                 listMethodResult = dispatcher->OnDestructEntry(reinterpret_cast<struct MUIP_List_Destruct *>(msg));
                 break;
+#endif
+#ifdef MUIM_List_Display
             case MUIM_List_Display:
                 listMethodResult = dispatcher->OnDisplayEntry(reinterpret_cast<struct MUIP_List_Display *>(msg));
                 break;
+#endif
         }
 
         if (listMethodResult.dispatchResult)
